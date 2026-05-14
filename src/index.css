@@ -1,0 +1,383 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+  --primary-color: #9b1b30;
+  --secondary-color: #ffd700;
+  --text-color: #333;
+  --bg-color: #fdfdfd;
+  --border-color: #9b1b30;
+  --header-bg: #fff;
+  --table-header-bg: #9b1b30;
+  --table-header-text: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #cccccc;
+  color: var(--text-color);
+  line-height: 1.5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+#root {
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Marksheet Container */
+.marksheet-wrapper {
+  background: white;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border: 12px double var(--border-color);
+  position: relative;
+  width: 210mm; /* A4 width */
+  margin: 0 auto;
+  min-height: 297mm; /* A4 height */
+}
+
+/* Form Styling */
+.input-panel {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 40px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.input-group input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.marks-table-input {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.marks-table-input th, .marks-table-input td {
+  border: 1px solid #eee;
+  padding: 12px;
+  text-align: left;
+}
+
+.marks-table-input input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+}
+
+/* Header Sections */
+.school-header {
+  text-align: center;
+  position: relative;
+  padding: 20px 0 0 0; /* Full width padding */
+  /* border-bottom removed from here */
+  margin: -20px -20px 20px -20px; /* Full width margins */
+  background-image: url('https://media.istockphoto.com/id/157476686/photo/university-lecture-hall-college-dorm-school-or-campus-education-building.jpg?s=612x612&w=0&k=20&c=vHUbXlEiNQvgK0Jo96SflLppzFgSxF-oHNC7UMVpOP8=');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.school-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.4); /* Less white, more image visibility */
+  z-index: 1;
+}
+
+.school-header > * {
+  position: relative;
+  z-index: 2;
+}
+
+.school-name-top {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #003366;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.logo-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 250px;
+  margin: 10px 0;
+}
+
+.logo-main {
+  width: 110px;
+  height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.logo-main .bips {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--primary-color);
+  line-height: 1;
+}
+
+.arched-text {
+  position: absolute;
+  width: 450px;
+  height: 200px;
+  top: -30px;
+}
+
+.header-lower-section {
+  background-color: #b3e5fc; /* Darker Sky Blue */
+  padding: 15px 30px;
+  margin: 10px 0 0 0;
+  width: 100%;
+  box-sizing: border-box;
+  border-top: 2px solid var(--primary-color); /* The Line */
+  color: #333;
+}
+
+.school-info-section {
+  margin-top: 5px;
+}
+
+.affiliated-tag {
+  display: inline-block;
+  background-color: #2e7d32;
+  color: white;
+  padding: 4px 15px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.address-details {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #333;
+  line-height: 1.4;
+}
+
+.address-details .contact {
+  color: #9b1b30;
+  margin-top: 2px;
+}
+
+.report-banner {
+  margin-top: 15px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+.progress-report-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: #d84315;
+  margin: 0;
+  font-style: italic;
+  text-transform: capitalize;
+}
+
+.session {
+  font-weight: 800;
+  color: #555;
+  font-size: 0.9rem;
+  margin-top: -5px;
+}
+
+/* Watermark */
+.watermark {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 8.5rem;
+  font-weight: 900;
+  color: rgba(155, 27, 48, 0.03); /* More subtle */
+  pointer-events: none;
+  z-index: 0;
+  white-space: nowrap;
+  letter-spacing: 15px;
+}
+
+
+/* Student Info Section */
+.student-details {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.details-left, .details-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-item {
+  display: flex;
+  gap: 10px;
+}
+
+.label {
+  min-width: 120px;
+}
+
+.class-box {
+  background-color: #1976d2;
+  color: white;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* Table Section */
+.marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid var(--primary-color);
+}
+
+.marks-table th, .marks-table td {
+  border: 1px solid var(--primary-color);
+  padding: 6px 4px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.marks-table th {
+  background-color: var(--table-header-bg);
+  color: var(--table-header-text);
+  font-weight: 600;
+}
+
+.marks-table thead tr:first-child th {
+  background-color: var(--primary-color);
+  color: white;
+  height: 40px;
+}
+
+.marks-table thead tr:nth-child(2) th,
+.marks-table thead tr:nth-child(3) th {
+  background-color: var(--secondary-color);
+  color: black;
+}
+
+.marks-table thead .subject-col {
+  text-align: left;
+  padding-left: 10px;
+  font-weight: 700;
+  width: 180px;
+}
+
+.marks-table tbody .subject-col {
+  text-align: left;
+  padding-left: 10px;
+  font-weight: 600;
+}
+
+/* Footer Section */
+.marksheet-footer {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Print Styling */
+@media print {
+  body {
+    background: none;
+    padding: 0;
+  }
+  .input-panel, .print-btn {
+    display: none;
+  }
+  .marksheet-wrapper {
+    box-shadow: none;
+    margin: 0;
+  }
+}
+
+.print-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 15px 30px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(155, 27, 48, 0.4);
+  transition: transform 0.2s;
+}
+
+.print-btn:hover {
+  transform: scale(1.05);
+}
